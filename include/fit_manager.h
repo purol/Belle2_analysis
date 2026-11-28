@@ -613,8 +613,9 @@ inline void FitManager::PlotRooAbsDataFit(const std::string& fit_id_, const std:
 
 	canvas->cd();
     TPad* pad1 = new TPad("pad1", "pad1", 0.0, 0.3, 1.0, 1.0);
-	pad1->SetBottomMargin(0.05); pad1->SetLeftMargin(0.15); pad1->SetGridx(); pad1->Draw(); pad1->cd();
+	pad1->SetBottomMargin(0.05); pad1->SetLeftMargin(0.17); pad1->SetGridx(); pad1->Draw(); pad1->cd();
 	frame->GetXaxis()->SetLabelSize(0); frame->GetXaxis()->SetTitleSize(0);
+	frame->GetYaxis()->SetTitleSize(0.055); frame->GetYaxis()->SetLabelSize(0.045); frame->GetYaxis()->SetTitleOffset(1.2);
 	frame->Draw();
 
 	if (options_.showPDFlegend) {
@@ -674,9 +675,11 @@ inline void FitManager::PlotRooAbsDataFit(const std::string& fit_id_, const std:
 
 	canvas->cd();
     TPad* pad2 = new TPad("pad2", "pad2", 0.0, 0.0, 1, 0.3);
-	pad2->SetTopMargin(0.05); pad2->SetBottomMargin(0.3); pad2->SetLeftMargin(0.15); pad2->SetGridx(); pad2->Draw(); pad2->cd();
-	pull_frame->GetXaxis()->SetLabelSize(0.1); pull_frame->GetXaxis()->SetTitleSize(0.1); pull_frame->GetYaxis()->SetTitleOffset(0.4);
-	pull_frame->GetYaxis()->SetLabelSize(0.1); pull_frame->GetYaxis()->SetTitleSize(0.1); pull_frame->GetYaxis()->SetTitle("pull"); pull_frame->SetTitle("");
+	pad2->SetTopMargin(0.05); pad2->SetBottomMargin(0.32); pad2->SetLeftMargin(0.17); pad2->SetGridx(); pad2->Draw(); pad2->cd();
+	pull_frame->GetXaxis()->SetTitleSize(0.13); pull_frame->GetXaxis()->SetLabelSize(0.105); pull_frame->GetXaxis()->SetTitleOffset(1.0);
+	pull_frame->GetYaxis()->SetTitleSize(0.13); pull_frame->GetYaxis()->SetLabelSize(0.105); pull_frame->GetYaxis()->SetTitleOffset(0.5);
+	pull_frame->GetYaxis()->SetNdivisions(505);
+	pull_frame->GetYaxis()->SetTitle("pull"); pull_frame->SetTitle("");
 	pull_frame->Draw();
 
 	canvas->SetBottomMargin(0.0);
@@ -715,7 +718,9 @@ inline void FitManager::PlotTProfileFit(const std::string& fit_id_, const std::s
 	}
 
 	TCanvas canvas((fit_id_ + "__profile_canvas").c_str(), (fit_id_ + "__profile_canvas").c_str(), 800, 800);
-	canvas.SetLeftMargin(0.15);
+	canvas.SetLeftMargin(0.17); canvas.SetBottomMargin(0.15);
+	profile->GetXaxis()->SetTitleSize(0.05); profile->GetXaxis()->SetLabelSize(0.04); profile->GetXaxis()->SetTitleOffset(1.0);
+	profile->GetYaxis()->SetTitleSize(0.05); profile->GetYaxis()->SetLabelSize(0.04); profile->GetYaxis()->SetTitleOffset(1.2);
 
 	profile->SetStats(false);
 	profile->Draw();
@@ -1730,6 +1735,9 @@ inline void FitManager::PlotNLL(const std::string& nll_id_, const std::string& p
 	nll->plotOn(frame.get(), RooFit::ShiftToZero());
 
 	TCanvas canvas((nll_id_ + "__nll_canvas").c_str(), (nll_id_ + "__nll_canvas").c_str(), 1000, 750);
+	canvas.SetLeftMargin(0.17); canvas.SetBottomMargin(0.15);
+	frame->GetXaxis()->SetTitleSize(0.05); frame->GetXaxis()->SetLabelSize(0.04); frame->GetXaxis()->SetTitleOffset(1.0);
+	frame->GetYaxis()->SetTitleSize(0.05); frame->GetYaxis()->SetLabelSize(0.04); frame->GetYaxis()->SetTitleOffset(1.2);
     frame->Draw();
 	canvas.SaveAs(plot_name_.c_str());
 
@@ -1758,6 +1766,9 @@ inline void FitManager::PlotProfileNLL(const std::string& nll_id_, const std::st
 	profile_nll->plotOn(frame.get(), RooFit::ShiftToZero());
 
 	TCanvas canvas((nll_id_ + "__profile_nll_canvas").c_str(), (nll_id_ + "__profile_nll_canvas").c_str(), 1000, 750);
+	canvas.SetLeftMargin(0.17); canvas.SetBottomMargin(0.15);
+	frame->GetXaxis()->SetTitleSize(0.05); frame->GetXaxis()->SetLabelSize(0.04); frame->GetXaxis()->SetTitleOffset(1.0);
+	frame->GetYaxis()->SetTitleSize(0.05); frame->GetYaxis()->SetLabelSize(0.04); frame->GetYaxis()->SetTitleOffset(1.2);
     frame->Draw();
 	canvas.SaveAs(plot_name_.c_str());
 

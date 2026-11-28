@@ -988,6 +988,9 @@ namespace Module {
             else gPad->SetLogy(0);
             hist->SetStats(false);
             if (normalized) hist->Scale(1.0 / hist->Integral(), "width");
+            c_temp->SetLeftMargin(0.17); c_temp->SetBottomMargin(0.15);
+            hist->GetXaxis()->SetTitleSize(0.05); hist->GetXaxis()->SetLabelSize(0.04); hist->GetXaxis()->SetTitleOffset(1.0);
+            hist->GetYaxis()->SetTitleSize(0.05); hist->GetYaxis()->SetLabelSize(0.04); hist->GetYaxis()->SetTitleOffset(1.2);
             hist->Draw("Hist");
             c_temp->SaveAs(png_name.c_str());
             delete c_temp;
@@ -1157,6 +1160,13 @@ namespace Module {
 
             TCanvas* c_temp = new TCanvas("c", "", 800, 800); c_temp->cd();
             hist->SetStats(false);
+            c_temp->SetLeftMargin(0.17); c_temp->SetBottomMargin(0.15);
+            std::string axis_draw_option = draw_option;
+            std::transform(axis_draw_option.begin(), axis_draw_option.end(), axis_draw_option.begin(), [](unsigned char c) { return std::toupper(c); });
+            if (axis_draw_option.find('Z') != std::string::npos) c_temp->SetRightMargin(0.20);
+            hist->GetXaxis()->SetTitleSize(0.05); hist->GetXaxis()->SetLabelSize(0.04); hist->GetXaxis()->SetTitleOffset(1.0);
+            hist->GetYaxis()->SetTitleSize(0.05); hist->GetYaxis()->SetLabelSize(0.04); hist->GetYaxis()->SetTitleOffset(1.2);
+            hist->GetZaxis()->SetTitleSize(0.05); hist->GetZaxis()->SetLabelSize(0.04); hist->GetZaxis()->SetTitleOffset(1.2);
             hist->Draw(draw_option.c_str());
             c_temp->SaveAs(png_name.c_str());
             delete c_temp;
@@ -2178,6 +2188,9 @@ namespace Module {
             gr3->SetTitle((";" + equation + " cut; #frac{S}{#sqrt{S + B}}").c_str());
             gr3->SetMarkerStyle(0);
             gr3->SetMinimum(MinimumFOM);
+            c_temp->SetLeftMargin(0.22); c_temp->SetBottomMargin(0.15);
+            gr3->GetXaxis()->SetTitleSize(0.05); gr3->GetXaxis()->SetLabelSize(0.04); gr3->GetXaxis()->SetTitleOffset(1.0);
+            gr3->GetYaxis()->SetTitleSize(0.05); gr3->GetYaxis()->SetLabelSize(0.04); gr3->GetYaxis()->SetTitleOffset(1.65);
             gr3->Draw("");
 
             c_temp->SaveAs(png_name.c_str());
@@ -2422,6 +2435,9 @@ namespace Module {
             gr3->SetTitle((";" + equation + " cut; Punzi FOM").c_str());
             gr3->SetMarkerStyle(0);
             gr3->SetMinimum(MinimumFOM);
+            c_temp->SetLeftMargin(0.17); c_temp->SetBottomMargin(0.15);
+            gr3->GetXaxis()->SetTitleSize(0.05); gr3->GetXaxis()->SetLabelSize(0.04); gr3->GetXaxis()->SetTitleOffset(1.0);
+            gr3->GetYaxis()->SetTitleSize(0.05); gr3->GetYaxis()->SetLabelSize(0.04); gr3->GetYaxis()->SetTitleOffset(1.2);
             gr3->Draw("");
 
             c_temp->SaveAs(png_name.c_str());
@@ -2740,6 +2756,10 @@ namespace Module {
                     th2->SetBinContent(i + 1, j + 1, FOMs[i][j]);
                 }
             }
+            c_temp->SetLeftMargin(0.17); c_temp->SetBottomMargin(0.15); c_temp->SetRightMargin(0.20);
+            th2->GetXaxis()->SetTitleSize(0.05); th2->GetXaxis()->SetLabelSize(0.04); th2->GetXaxis()->SetTitleOffset(1.0);
+            th2->GetYaxis()->SetTitleSize(0.05); th2->GetYaxis()->SetLabelSize(0.04); th2->GetYaxis()->SetTitleOffset(1.2);
+            th2->GetZaxis()->SetTitleSize(0.05); th2->GetZaxis()->SetLabelSize(0.04); th2->GetZaxis()->SetTitleOffset(1.2);
             th2->Draw("COLZ");
 
             c_temp->SaveAs(png_name.c_str());
@@ -3358,12 +3378,13 @@ namespace Module {
                 // define Canvas and pad
                 TCanvas* c_temp = new TCanvas("c", "", 800, 800); c_temp->cd();
                 TPad* pad1 = new TPad("pad1", "pad1", 0.0, 0.3, 1.0, 1.0);
-                pad1->SetBottomMargin(0.02); pad1->SetLeftMargin(0.15);
+                pad1->SetBottomMargin(0.02); pad1->SetLeftMargin(0.17);
                 pad1->SetGridx(); pad1->Draw(); pad1->cd();
                 if (LogScale) pad1->SetLogy(1);
                 else pad1->SetLogy(0);
 
                 stack->Draw("pfc Hist"); stack->GetXaxis()->SetLabelSize(0.0); stack->GetXaxis()->SetTitleSize(0.0);
+                stack->GetYaxis()->SetTitleSize(0.055); stack->GetYaxis()->SetLabelSize(0.045); stack->GetYaxis()->SetTitleOffset(1.2);
 
                 stack_error->SetFillColor(12);
                 stack_error->SetLineWidth(0);
@@ -3388,24 +3409,25 @@ namespace Module {
                 legend->Draw();
 
                 // write Belle text
-                TPaveText* pt_belle = new TPaveText(0.13, 0.83, 0.37, 0.88, "NDC NB");
-                pt_belle->SetTextSize(0.035); pt_belle->SetFillStyle(0); pt_belle->SetLineWidth(0); pt_belle->SetTextAlign(11); pt_belle->AddText("Belle II"); pt_belle->Draw();
-                TPaveText* pt_lumi = new TPaveText(0.13, 0.79, 0.37, 0.81, "NDC NB");
-                pt_lumi->SetTextSize(0.035); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText("#int L dt = 365.4 fb^{-1}"); pt_lumi->Draw();
+                TPaveText* pt_belle = new TPaveText(hist_draw_option == 0 ? 0.20 : 0.18, 0.82, 0.43, 0.87, "NDC NB");
+                pt_belle->SetTextSize(hist_draw_option == 0 ? 0.055 : 0.045); pt_belle->SetFillStyle(0); pt_belle->SetLineWidth(0); pt_belle->SetTextAlign(11); pt_belle->AddText("Belle II"); pt_belle->Draw();
+                TPaveText* pt_lumi = new TPaveText(hist_draw_option == 0 ? 0.20 : 0.18, 0.78, 0.43, 0.80, "NDC NB");
+                pt_lumi->SetTextSize(hist_draw_option == 0 ? 0.045 : 0.035); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText("#scale[0.55]{#int} L dt = 365.4 fb^{-1}"); pt_lumi->Draw();
 
                 // draw ratio/pull
                 c_temp->cd();
                 TPad* pad2 = new TPad("pad2", "pad2", 0.0, 0.0, 1, 0.3);
                 pad2->SetTopMargin(0.05);
-                pad2->SetBottomMargin(0.2);
-                pad2->SetLeftMargin(0.15);
+                pad2->SetBottomMargin(0.32);
+                pad2->SetLeftMargin(0.17);
                 pad2->SetGridx();
                 pad2->Draw();
                 pad2->cd();
 
                 RatioorPull->SetMinimum(0.5); RatioorPull->SetMaximum(1.5); RatioorPull->SetLineWidth(2);
-                RatioorPull->GetYaxis()->SetTitleSize(0.08); RatioorPull->GetYaxis()->SetTitleOffset(0.5); RatioorPull->GetYaxis()->SetLabelSize(0.08);
-                RatioorPull->GetXaxis()->SetLabelSize(0.08); RatioorPull->GetXaxis()->SetTitleSize(0.08);
+                RatioorPull->GetYaxis()->SetTitleSize(0.13); RatioorPull->GetYaxis()->SetLabelSize(0.105); RatioorPull->GetYaxis()->SetTitleOffset(0.5);
+                RatioorPull->GetXaxis()->SetTitleSize(0.13); RatioorPull->GetXaxis()->SetLabelSize(0.105); RatioorPull->GetXaxis()->SetTitleOffset(1.0);
+                RatioorPull->GetYaxis()->SetNdivisions(505);
                 RatioorPull->GetYaxis()->SetTitle("Data/MC");
                 RatioorPull->Draw("eP EX0");
                 TLine* line = new TLine(RatioorPull->GetXaxis()->GetXmin(), 1.0, RatioorPull->GetXaxis()->GetXmax(), 1.0);
@@ -3422,7 +3444,10 @@ namespace Module {
                 if (LogScale) gPad->SetLogy(1);
                 else gPad->SetLogy(0);
 
+                c_temp->SetLeftMargin(0.17); c_temp->SetBottomMargin(0.15);
                 stack->Draw("pfc Hist");
+                stack->GetXaxis()->SetTitleSize(0.05); stack->GetXaxis()->SetLabelSize(0.04); stack->GetXaxis()->SetTitleOffset(1.0);
+                stack->GetYaxis()->SetTitleSize(0.05); stack->GetYaxis()->SetLabelSize(0.04); stack->GetYaxis()->SetTitleOffset(1.2);
 
                 stack_error->SetFillColor(12);
                 stack_error->SetLineWidth(0);
@@ -3447,10 +3472,10 @@ namespace Module {
                 legend->Draw();
 
                 // write Belle text
-                TPaveText* pt_belle = new TPaveText(0.13, 0.83, 0.37, 0.88, "NDC NB");
-                pt_belle->SetTextSize(0.035); pt_belle->SetFillStyle(0); pt_belle->SetLineWidth(0); pt_belle->SetTextAlign(11); pt_belle->AddText("Belle II"); pt_belle->Draw();
-                TPaveText* pt_lumi = new TPaveText(0.13, 0.79, 0.37, 0.81, "NDC NB");
-                pt_lumi->SetTextSize(0.035); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText("#int L dt = 365.4 fb^{-1}"); pt_lumi->Draw();
+                TPaveText* pt_belle = new TPaveText(hist_draw_option == 0 ? 0.20 : 0.18, 0.82, 0.43, 0.87, "NDC NB");
+                pt_belle->SetTextSize(hist_draw_option == 0 ? 0.055 : 0.045); pt_belle->SetFillStyle(0); pt_belle->SetLineWidth(0); pt_belle->SetTextAlign(11); pt_belle->AddText("Belle II"); pt_belle->Draw();
+                TPaveText* pt_lumi = new TPaveText(hist_draw_option == 0 ? 0.20 : 0.18, 0.78, 0.43, 0.80, "NDC NB");
+                pt_lumi->SetTextSize(hist_draw_option == 0 ? 0.045 : 0.035); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText("#scale[0.55]{#int} L dt = 365.4 fb^{-1}"); pt_lumi->Draw();
 
                 c_temp->SaveAs(png_name.c_str());
                 delete c_temp;
@@ -3461,7 +3486,10 @@ namespace Module {
                 if (LogScale) gPad->SetLogy(1);
                 else gPad->SetLogy(0);
 
+                c_temp->SetLeftMargin(0.17); c_temp->SetBottomMargin(0.15);
                 stack->Draw("pfc Hist");
+                stack->GetXaxis()->SetTitleSize(0.05); stack->GetXaxis()->SetLabelSize(0.04); stack->GetXaxis()->SetTitleOffset(1.0);
+                stack->GetYaxis()->SetTitleSize(0.05); stack->GetYaxis()->SetLabelSize(0.04); stack->GetYaxis()->SetTitleOffset(1.2);
 
                 stack_error->SetFillColor(12);
                 stack_error->SetLineWidth(0);
@@ -3480,10 +3508,10 @@ namespace Module {
                 legend->Draw();
 
                 // write Belle text
-                TPaveText* pt_belle = new TPaveText(0.13, 0.83, 0.37, 0.88, "NDC NB");
-                pt_belle->SetTextSize(0.035); pt_belle->SetFillStyle(0); pt_belle->SetLineWidth(0); pt_belle->SetTextAlign(11); pt_belle->AddText("Belle II"); pt_belle->Draw();
-                TPaveText* pt_lumi = new TPaveText(0.13, 0.79, 0.37, 0.81, "NDC NB");
-                pt_lumi->SetTextSize(0.035); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText("#int L dt = 365.4 fb^{-1}"); pt_lumi->Draw();
+                TPaveText* pt_belle = new TPaveText(hist_draw_option == 0 ? 0.20 : 0.18, 0.82, 0.43, 0.87, "NDC NB");
+                pt_belle->SetTextSize(hist_draw_option == 0 ? 0.055 : 0.045); pt_belle->SetFillStyle(0); pt_belle->SetLineWidth(0); pt_belle->SetTextAlign(11); pt_belle->AddText("Belle II"); pt_belle->Draw();
+                TPaveText* pt_lumi = new TPaveText(hist_draw_option == 0 ? 0.20 : 0.18, 0.78, 0.43, 0.80, "NDC NB");
+                pt_lumi->SetTextSize(hist_draw_option == 0 ? 0.045 : 0.035); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText("#scale[0.55]{#int} L dt = 365.4 fb^{-1}"); pt_lumi->Draw();
 
                 c_temp->SaveAs(png_name.c_str());
                 delete c_temp;
