@@ -3443,11 +3443,11 @@ namespace Module {
                     line->Draw();
 
                     if (direction != 0) {
-                        double arrow_y = 0.7 * real_max;
+                        double arrow_y = 0.9 * real_max;
                         if (gPad->GetLogy()) arrow_y = std::pow(line_min, 0.3) * std::pow(real_max, 0.7);
                         double arrow_end = value + direction * 0.05 * (x_high - x_low);
 
-                        TArrow* arrow = new TArrow(value, arrow_y, arrow_end, arrow_y, 0.02, "|>");
+                        TArrow* arrow = new TArrow(value, arrow_y, arrow_end, arrow_y, 0.01, "|>");
                         arrow->SetLineColor(kRed); arrow->SetFillColor(kRed);
                         arrow->SetLineWidth(4);
                         arrow->SetBit(TObject::kCanDelete);
@@ -3537,11 +3537,11 @@ namespace Module {
                     line->Draw();
 
                     if (direction != 0) {
-                        double arrow_y = 0.7 * real_max;
+                        double arrow_y = 0.9 * real_max;
                         if (gPad->GetLogy()) arrow_y = std::pow(line_min, 0.3) * std::pow(real_max, 0.7);
                         double arrow_end = value + direction * 0.05 * (x_high - x_low);
 
-                        TArrow* arrow = new TArrow(value, arrow_y, arrow_end, arrow_y, 0.02, "|>");
+                        TArrow* arrow = new TArrow(value, arrow_y, arrow_end, arrow_y, 0.01, "|>");
                         arrow->SetLineColor(kRed); arrow->SetFillColor(kRed);
                         arrow->SetLineWidth(4);
                         arrow->SetBit(TObject::kCanDelete);
@@ -3604,11 +3604,11 @@ namespace Module {
                     line->Draw();
 
                     if (direction != 0) {
-                        double arrow_y = 0.7 * real_max;
+                        double arrow_y = 0.9 * real_max;
                         if (gPad->GetLogy()) arrow_y = std::pow(line_min, 0.3) * std::pow(real_max, 0.7);
                         double arrow_end = value + direction * 0.05 * (x_high - x_low);
 
-                        TArrow* arrow = new TArrow(value, arrow_y, arrow_end, arrow_y, 0.02, "|>");
+                        TArrow* arrow = new TArrow(value, arrow_y, arrow_end, arrow_y, 0.01, "|>");
                         arrow->SetLineColor(kRed); arrow->SetFillColor(kRed);
                         arrow->SetLineWidth(4);
                         arrow->SetBit(TObject::kCanDelete);
