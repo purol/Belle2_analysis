@@ -14,6 +14,7 @@
 #include <utility>
 #include <optional>
 #include <cctype>
+#include <cmath>
 
 #include "data.h"
 #include "string_equation.h"
@@ -27,6 +28,7 @@
 #include <TPad.h>
 #include <TLegend.h>
 #include <TLine.h>
+#include <TArrow.h>
 #include <TPaveText.h>
 #include <TFile.h>
 #include <TDirectory.h>
@@ -3098,11 +3100,18 @@ namespace Module {
         */
         int hist_draw_option;
 
+        /*
+        * cut line:
+        * first: cut value
+        * second: accepted direction (-1: left, 0: no arrow, 1: right)
+        */
+        std::vector<std::pair<double, int>> cut_lines;
+
     public:
-        DrawStack(const char* expression_, const char* stack_title_, int nbins_, double x_low_, double x_high_, const char* png_name_, const std::string LumiNotation_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::vector<std::string> data_label_list_, std::vector<std::string> MC_label_list_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), expression(expression_), stack_title(stack_title_), nbins(nbins_), x_low(x_low_), x_high(x_high_), png_name(png_name_), normalized(false), LogScale(false), LumiNotation(LumiNotation_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), data_label_list(data_label_list_), MC_label_list(MC_label_list_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {}
-        DrawStack(const char* expression_, const char* stack_title_, int nbins_, double x_low_, double x_high_, const char* png_name_, bool normalized_, bool LogScale_, const std::string LumiNotation_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::vector<std::string> data_label_list_, std::vector<std::string> MC_label_list_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), expression(expression_), stack_title(stack_title_), nbins(nbins_), x_low(x_low_), x_high(x_high_), png_name(png_name_), normalized(normalized_), LogScale(LogScale_), LumiNotation(LumiNotation_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), data_label_list(data_label_list_), MC_label_list(MC_label_list_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {}
-        DrawStack(const char* expression_, const char* stack_title_, const char* png_name_, const std::string LumiNotation_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::vector<std::string> data_label_list_, std::vector<std::string> MC_label_list_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), expression(expression_), stack_title(stack_title_), nbins(50), x_low(std::numeric_limits<double>::max()), x_high(std::numeric_limits<double>::max()), png_name(png_name_), normalized(false), LogScale(false), LumiNotation(LumiNotation_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), data_label_list(data_label_list_), MC_label_list(MC_label_list_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {}
-        DrawStack(const char* expression_, const char* stack_title_, const char* png_name_, bool normalized_, bool LogScale_, const std::string LumiNotation_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::vector<std::string> data_label_list_, std::vector<std::string> MC_label_list_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), expression(expression_), stack_title(stack_title_), nbins(50), x_low(std::numeric_limits<double>::max()), x_high(std::numeric_limits<double>::max()), png_name(png_name_), normalized(normalized_), LogScale(LogScale_), LumiNotation(LumiNotation_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), data_label_list(data_label_list_), MC_label_list(MC_label_list_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {}
+        DrawStack(const char* expression_, const char* stack_title_, int nbins_, double x_low_, double x_high_, const char* png_name_, const std::string LumiNotation_, const std::vector<std::pair<double, int>> cut_lines_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::vector<std::string> data_label_list_, std::vector<std::string> MC_label_list_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), expression(expression_), stack_title(stack_title_), nbins(nbins_), x_low(x_low_), x_high(x_high_), png_name(png_name_), normalized(false), LogScale(false), LumiNotation(LumiNotation_), cut_lines(cut_lines_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), data_label_list(data_label_list_), MC_label_list(MC_label_list_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {}
+        DrawStack(const char* expression_, const char* stack_title_, int nbins_, double x_low_, double x_high_, const char* png_name_, bool normalized_, bool LogScale_, const std::string LumiNotation_, const std::vector<std::pair<double, int>> cut_lines_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::vector<std::string> data_label_list_, std::vector<std::string> MC_label_list_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), expression(expression_), stack_title(stack_title_), nbins(nbins_), x_low(x_low_), x_high(x_high_), png_name(png_name_), normalized(normalized_), LogScale(LogScale_), LumiNotation(LumiNotation_), cut_lines(cut_lines_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), data_label_list(data_label_list_), MC_label_list(MC_label_list_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {}
+        DrawStack(const char* expression_, const char* stack_title_, const char* png_name_, const std::string LumiNotation_, const std::vector<std::pair<double, int>> cut_lines_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::vector<std::string> data_label_list_, std::vector<std::string> MC_label_list_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), expression(expression_), stack_title(stack_title_), nbins(50), x_low(std::numeric_limits<double>::max()), x_high(std::numeric_limits<double>::max()), png_name(png_name_), normalized(false), LogScale(false), LumiNotation(LumiNotation_), cut_lines(cut_lines_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), data_label_list(data_label_list_), MC_label_list(MC_label_list_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {}
+        DrawStack(const char* expression_, const char* stack_title_, const char* png_name_, bool normalized_, bool LogScale_, const std::string LumiNotation_, const std::vector<std::pair<double, int>> cut_lines_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::vector<std::string> data_label_list_, std::vector<std::string> MC_label_list_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), expression(expression_), stack_title(stack_title_), nbins(50), x_low(std::numeric_limits<double>::max()), x_high(std::numeric_limits<double>::max()), png_name(png_name_), normalized(normalized_), LogScale(LogScale_), LumiNotation(LumiNotation_), cut_lines(cut_lines_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), data_label_list(data_label_list_), MC_label_list(MC_label_list_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {}
 
         ~DrawStack() {
             delete stack;
@@ -3417,6 +3426,35 @@ namespace Module {
                     pt_lumi->SetTextSize(hist_draw_option == 0 ? 0.045 : 0.035); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText(("#scale[0.55]{#int} L dt = " + LumiNotation).c_str()); pt_lumi->Draw();
                 }
 
+                // draw line/arrow
+                gPad->Update();
+                double line_min = 0;
+                if (gPad->GetLogy()) line_min = std::pow(10.0, gPad->GetUymin());
+
+                for (const auto& item : cut_lines) {
+                    double value = item.first;
+                    int direction = item.second;
+
+                    TLine* line = new TLine(value, line_min, value, real_max);
+                    line->SetLineColor(kRed);
+                    line->SetLineStyle(5);
+                    line->SetLineWidth(4);
+                    line->SetBit(TObject::kCanDelete);
+                    line->Draw();
+
+                    if (direction != 0) {
+                        double arrow_y = 0.7 * real_max;
+                        if (gPad->GetLogy()) arrow_y = std::pow(line_min, 0.3) * std::pow(real_max, 0.7);
+                        double arrow_end = value + direction * 0.05 * (x_high - x_low);
+
+                        TArrow* arrow = new TArrow(value, arrow_y, arrow_end, arrow_y, 0.02, "|>");
+                        arrow->SetLineColor(kRed); arrow->SetFillColor(kRed);
+                        arrow->SetLineWidth(4);
+                        arrow->SetBit(TObject::kCanDelete);
+                        arrow->Draw();
+                    }
+                }
+
                 // draw ratio/pull
                 c_temp->cd();
                 TPad* pad2 = new TPad("pad2", "pad2", 0.0, 0.0, 1, 0.3);
@@ -3482,6 +3520,35 @@ namespace Module {
                     pt_lumi->SetTextSize(hist_draw_option == 0 ? 0.045 : 0.035); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText(("#scale[0.55]{#int} L dt = " + LumiNotation).c_str()); pt_lumi->Draw();
                 }
 
+                // draw line/arrow
+                gPad->Update();
+                double line_min = 0;
+                if (gPad->GetLogy()) line_min = std::pow(10.0, gPad->GetUymin());
+
+                for (const auto& item : cut_lines) {
+                    double value = item.first;
+                    int direction = item.second;
+
+                    TLine* line = new TLine(value, line_min, value, real_max);
+                    line->SetLineColor(kRed);
+                    line->SetLineStyle(5);
+                    line->SetLineWidth(4);
+                    line->SetBit(TObject::kCanDelete);
+                    line->Draw();
+
+                    if (direction != 0) {
+                        double arrow_y = 0.7 * real_max;
+                        if (gPad->GetLogy()) arrow_y = std::pow(line_min, 0.3) * std::pow(real_max, 0.7);
+                        double arrow_end = value + direction * 0.05 * (x_high - x_low);
+
+                        TArrow* arrow = new TArrow(value, arrow_y, arrow_end, arrow_y, 0.02, "|>");
+                        arrow->SetLineColor(kRed); arrow->SetFillColor(kRed);
+                        arrow->SetLineWidth(4);
+                        arrow->SetBit(TObject::kCanDelete);
+                        arrow->Draw();
+                    }
+                }
+
                 c_temp->SaveAs(png_name.c_str());
                 delete c_temp;
             }
@@ -3518,6 +3585,35 @@ namespace Module {
                 if (!LumiNotation.empty()) {
                     TPaveText* pt_lumi = new TPaveText(hist_draw_option == 0 ? 0.20 : 0.18, 0.78, 0.43, 0.80, "NDC NB");
                     pt_lumi->SetTextSize(hist_draw_option == 0 ? 0.045 : 0.035); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText(("#scale[0.55]{#int} L dt = " + LumiNotation).c_str()); pt_lumi->Draw();
+                }
+
+                // draw line/arrow
+                gPad->Update();
+                double line_min = 0;
+                if (gPad->GetLogy()) line_min = std::pow(10.0, gPad->GetUymin());
+
+                for (const auto& item : cut_lines) {
+                    double value = item.first;
+                    int direction = item.second;
+
+                    TLine* line = new TLine(value, line_min, value, real_max);
+                    line->SetLineColor(kRed);
+                    line->SetLineStyle(5);
+                    line->SetLineWidth(4);
+                    line->SetBit(TObject::kCanDelete);
+                    line->Draw();
+
+                    if (direction != 0) {
+                        double arrow_y = 0.7 * real_max;
+                        if (gPad->GetLogy()) arrow_y = std::pow(line_min, 0.3) * std::pow(real_max, 0.7);
+                        double arrow_end = value + direction * 0.05 * (x_high - x_low);
+
+                        TArrow* arrow = new TArrow(value, arrow_y, arrow_end, arrow_y, 0.02, "|>");
+                        arrow->SetLineColor(kRed); arrow->SetFillColor(kRed);
+                        arrow->SetLineWidth(4);
+                        arrow->SetBit(TObject::kCanDelete);
+                        arrow->Draw();
+                    }
                 }
 
                 c_temp->SaveAs(png_name.c_str());
