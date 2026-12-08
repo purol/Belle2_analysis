@@ -683,7 +683,8 @@ inline void FitManager::PlotRooAbsDataFit(const std::string& fit_id_, const std:
 	pull_frame->Draw();
 
 	canvas->SetBottomMargin(0.0);
-	canvas->SaveAs(plot_name_.c_str());
+	if (TString(plot_name_.c_str()).EndsWith(".pdf")) canvas->Print(plot_name_.c_str(), "pdf Portrait");
+	else canvas->SaveAs(plot_name_.c_str());
     delete canvas;
 
 	// change to the original parameter values
@@ -761,7 +762,8 @@ inline void FitManager::PlotTProfileFit(const std::string& fit_id_, const std::s
 		}
 	}
 
-	canvas.SaveAs(plot_name_.c_str());
+	if (TString(plot_name_.c_str()).EndsWith(".pdf")) canvas.Print(plot_name_.c_str(), "pdf Portrait");
+	else canvas.SaveAs(plot_name_.c_str());
 }
 
 inline void FitManager::DefineObservable(const std::string& id_, const std::string& title_, double minimum_, double maximum_, const std::string& unit_) {
@@ -1739,7 +1741,8 @@ inline void FitManager::PlotNLL(const std::string& nll_id_, const std::string& p
 	frame->GetXaxis()->SetTitleSize(0.05); frame->GetXaxis()->SetLabelSize(0.04); frame->GetXaxis()->SetTitleOffset(1.0);
 	frame->GetYaxis()->SetTitleSize(0.05); frame->GetYaxis()->SetLabelSize(0.04); frame->GetYaxis()->SetTitleOffset(1.2);
     frame->Draw();
-	canvas.SaveAs(plot_name_.c_str());
+	if (TString(plot_name_.c_str()).EndsWith(".pdf")) canvas.Print(plot_name_.c_str(), "pdf Portrait");
+	else canvas.SaveAs(plot_name_.c_str());
 
 }
 
@@ -1770,7 +1773,8 @@ inline void FitManager::PlotProfileNLL(const std::string& nll_id_, const std::st
 	frame->GetXaxis()->SetTitleSize(0.05); frame->GetXaxis()->SetLabelSize(0.04); frame->GetXaxis()->SetTitleOffset(1.0);
 	frame->GetYaxis()->SetTitleSize(0.05); frame->GetYaxis()->SetLabelSize(0.04); frame->GetYaxis()->SetTitleOffset(1.2);
     frame->Draw();
-	canvas.SaveAs(plot_name_.c_str());
+	if (TString(plot_name_.c_str()).EndsWith(".pdf")) canvas.Print(plot_name_.c_str(), "pdf Portrait");
+	else canvas.SaveAs(plot_name_.c_str());
 
 }
 

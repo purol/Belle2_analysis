@@ -994,7 +994,8 @@ namespace Module {
             hist->GetXaxis()->SetTitleSize(0.05); hist->GetXaxis()->SetLabelSize(0.04); hist->GetXaxis()->SetTitleOffset(1.0);
             hist->GetYaxis()->SetTitleSize(0.05); hist->GetYaxis()->SetLabelSize(0.04); hist->GetYaxis()->SetTitleOffset(1.2);
             hist->Draw("Hist");
-            c_temp->SaveAs(png_name.c_str());
+            if (TString(png_name.c_str()).EndsWith(".pdf")) c_temp->Print(png_name.c_str(), "pdf Portrait");
+            else c_temp->SaveAs(png_name.c_str());
             delete c_temp;
         }
 
@@ -1170,7 +1171,8 @@ namespace Module {
             hist->GetYaxis()->SetTitleSize(0.05); hist->GetYaxis()->SetLabelSize(0.04); hist->GetYaxis()->SetTitleOffset(1.2);
             hist->GetZaxis()->SetTitleSize(0.05); hist->GetZaxis()->SetLabelSize(0.04); hist->GetZaxis()->SetTitleOffset(1.2);
             hist->Draw(draw_option.c_str());
-            c_temp->SaveAs(png_name.c_str());
+            if (TString(png_name.c_str()).EndsWith(".pdf")) c_temp->Print(png_name.c_str(), "pdf Portrait");
+            else c_temp->SaveAs(png_name.c_str());
             delete c_temp;
         }
 
@@ -2195,7 +2197,8 @@ namespace Module {
             gr3->GetYaxis()->SetTitleSize(0.05); gr3->GetYaxis()->SetLabelSize(0.04); gr3->GetYaxis()->SetTitleOffset(1.65);
             gr3->Draw("");
 
-            c_temp->SaveAs(png_name.c_str());
+            if (TString(png_name.c_str()).EndsWith(".pdf")) c_temp->Print(png_name.c_str(), "pdf Portrait");
+            else c_temp->SaveAs(png_name.c_str());
 
             free(Cuts);
             free(NSIGs);
@@ -2442,7 +2445,8 @@ namespace Module {
             gr3->GetYaxis()->SetTitleSize(0.05); gr3->GetYaxis()->SetLabelSize(0.04); gr3->GetYaxis()->SetTitleOffset(1.2);
             gr3->Draw("");
 
-            c_temp->SaveAs(png_name.c_str());
+            if (TString(png_name.c_str()).EndsWith(".pdf")) c_temp->Print(png_name.c_str(), "pdf Portrait");
+            else c_temp->SaveAs(png_name.c_str());
 
             free(Cuts);
             free(NSIGs);
@@ -2764,7 +2768,8 @@ namespace Module {
             th2->GetZaxis()->SetTitleSize(0.05); th2->GetZaxis()->SetLabelSize(0.04); th2->GetZaxis()->SetTitleOffset(1.2);
             th2->Draw("COLZ");
 
-            c_temp->SaveAs(png_name.c_str());
+            if (TString(png_name.c_str()).EndsWith(".pdf")) c_temp->Print(png_name.c_str(), "pdf Portrait");
+            else c_temp->SaveAs(png_name.c_str());
 
             for (int i = 0; i < NBin_x; i++) {
                 free(Cuts_x[i]);
@@ -3476,7 +3481,8 @@ namespace Module {
                 line->SetLineStyle(1); line->SetLineWidth(3);
                 line->Draw();
 
-                c_temp->SaveAs(png_name.c_str());
+                if (TString(png_name.c_str()).EndsWith(".pdf")) c_temp->Print(png_name.c_str(), "pdf Portrait");
+                else c_temp->SaveAs(png_name.c_str());
                 delete c_temp;
             }
             else if (hist_draw_option == 1) {
@@ -3549,7 +3555,8 @@ namespace Module {
                     }
                 }
 
-                c_temp->SaveAs(png_name.c_str());
+                if (TString(png_name.c_str()).EndsWith(".pdf")) c_temp->Print(png_name.c_str(), "pdf Portrait");
+                else c_temp->SaveAs(png_name.c_str());
                 delete c_temp;
             }
             else if (hist_draw_option == 2) {
@@ -3616,7 +3623,8 @@ namespace Module {
                     }
                 }
 
-                c_temp->SaveAs(png_name.c_str());
+                if (TString(png_name.c_str()).EndsWith(".pdf")) c_temp->Print(png_name.c_str(), "pdf Portrait");
+                else c_temp->SaveAs(png_name.c_str());
                 delete c_temp;
             }
             else {
