@@ -2465,21 +2465,14 @@ namespace Module {
             TCanvas* c_temp = new TCanvas("c", "", 800, 800); c_temp->cd();
 
             TGraph* gr3 = new TGraph(NBin, Cuts, FOMs);
+            if (plotname.empty()) gr3->SetTitle((";" + equation + " cut; Punzi FOM").c_str());
+            else gr3->SetTitle((";" + plotname + "; Punzi FOM").c_str());
             gr3->SetMarkerStyle(0);
+            gr3->SetLineWidth(2);
             gr3->SetMinimum(MinimumFOM);
-            if (plotname.empty()) {
-                gr3->SetTitle((";" + equation + " cut; Punzi FOM").c_str());
-                c_temp->SetLeftMargin(0.17); c_temp->SetBottomMargin(0.15);
-                gr3->GetXaxis()->SetTitleSize(0.05); gr3->GetXaxis()->SetLabelSize(0.04); gr3->GetXaxis()->SetTitleOffset(1.0);
-                gr3->GetYaxis()->SetTitleSize(0.05); gr3->GetYaxis()->SetLabelSize(0.04); gr3->GetYaxis()->SetTitleOffset(1.2);
-            }
-            else {
-                gr3->SetTitle((";" + plotname + "; Punzi FOM").c_str());
-                gr3->SetLineWidth(2);
-                c_temp->SetLeftMargin(0.20); c_temp->SetBottomMargin(0.15);
-                gr3->GetXaxis()->SetTitleSize(0.055); gr3->GetXaxis()->SetLabelSize(0.045); gr3->GetXaxis()->SetTitleOffset(1.0);
-                gr3->GetYaxis()->SetTitleSize(0.055); gr3->GetYaxis()->SetLabelSize(0.045); gr3->GetYaxis()->SetTitleOffset(1.75);
-            }
+            c_temp->SetLeftMargin(0.20); c_temp->SetBottomMargin(0.15);
+            gr3->GetXaxis()->SetTitleSize(0.055); gr3->GetXaxis()->SetLabelSize(0.045); gr3->GetXaxis()->SetTitleOffset(1.0);
+            gr3->GetYaxis()->SetTitleSize(0.055); gr3->GetYaxis()->SetLabelSize(0.045); gr3->GetYaxis()->SetTitleOffset(1.75);
             gr3->Draw("");
 
             if (TString(png_name.c_str()).EndsWith(".pdf")) c_temp->Print(png_name.c_str(), "pdf Portrait");
