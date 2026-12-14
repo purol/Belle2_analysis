@@ -2228,6 +2228,7 @@ namespace Module {
     class DrawPunziFOM : public Module {
     private:
         std::string equation;
+        std::string plotname;
         std::string replaced_expr;
         std::vector<Token> postfix_expr;
 
@@ -2280,6 +2281,33 @@ namespace Module {
             MyEPSILON = 0.000001;
         }
         DrawPunziFOM(const char* equation_, double MIN_, double MAX_, double NBin_, double NSIG_initial_, double alpha_, int rank_, const char* png_name_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::shared_ptr<std::vector<double>> output_handle_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), equation(equation_), MIN(MIN_), MAX(MAX_), NBin(NBin_), NSIG_initial(NSIG_initial_), alpha(alpha_), rank(rank_), png_name(png_name_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), output_handle(output_handle_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {
+            // just 0.000001
+            MyEPSILON = 0.000001;
+        }
+        DrawPunziFOM(std::map<const char*, std::string> equation_plotname_, double MIN_, double MAX_, double NSIG_initial_, double alpha_, const char* png_name_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::shared_ptr<std::vector<double>> output_handle_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), MIN(MIN_), MAX(MAX_), NSIG_initial(NSIG_initial_), alpha(alpha_), rank(0), png_name(png_name_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), output_handle(output_handle_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {
+            if (equation_plotname_.size() != 1) {
+                printf("DrawPunziFOM requires one equation and one plot name.\n");
+                exit(1);
+            }
+
+            equation = equation_plotname_.begin()->first;
+            plotname = equation_plotname_.begin()->second;
+
+            // just 50
+            NBin = 50;
+
+            // just 0.000001
+            MyEPSILON = 0.000001;
+        }
+        DrawPunziFOM(std::map<const char*, std::string> equation_plotname_, double MIN_, double MAX_, double NBin_, double NSIG_initial_, double alpha_, int rank_, const char* png_name_, std::vector<std::string> Signal_label_list_, std::vector<std::string> Background_label_list_, std::shared_ptr<std::vector<double>> output_handle_, std::vector<std::string>* variable_names_, std::vector<std::string>* VariableTypes_, std::vector<EventWeight*>* eventweights_, std::vector<std::vector<std::size_t>>* variable_indices_list_, std::map<std::string, double>* internal_value_) : Module(), MIN(MIN_), MAX(MAX_), NBin(NBin_), NSIG_initial(NSIG_initial_), alpha(alpha_), rank(rank_), png_name(png_name_), Signal_label_list(Signal_label_list_), Background_label_list(Background_label_list_), output_handle(output_handle_), variable_names(*variable_names_), VariableTypes(*VariableTypes_), eventweights(*eventweights_), variable_indices_list(*variable_indices_list_), internal_value(*internal_value_) {
+            if (equation_plotname_.size() != 1) {
+                printf("DrawPunziFOM requires one equation and one plot name.\n");
+                exit(1);
+            }
+
+            equation = equation_plotname_.begin()->first;
+            plotname = equation_plotname_.begin()->second;
+
             // just 0.000001
             MyEPSILON = 0.000001;
         }
@@ -2437,7 +2465,8 @@ namespace Module {
             TCanvas* c_temp = new TCanvas("c", "", 800, 800); c_temp->cd();
 
             TGraph* gr3 = new TGraph(NBin, Cuts, FOMs);
-            gr3->SetTitle((";" + equation + " cut; Punzi FOM").c_str());
+            if (plotname.empty()) gr3->SetTitle((";" + equation + " cut; Punzi FOM").c_str());
+            else gr3->SetTitle((";" + plotname + "; Punzi FOM").c_str());
             gr3->SetMarkerStyle(0);
             gr3->SetMinimum(MinimumFOM);
             c_temp->SetLeftMargin(0.17); c_temp->SetBottomMargin(0.15);
